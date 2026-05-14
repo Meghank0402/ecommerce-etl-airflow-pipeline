@@ -1,0 +1,63 @@
+env: local
+log_level: INFO
+batch_size: 5000
+
+warehouse:
+  host: postgres-warehouse
+  port: 5432
+  user: warehouse
+  password: warehouse
+  database: ecommerce_dw
+  pool_size: 5
+  pool_timeout: 30
+
+paths:
+  data_root: /opt/airflow/data
+  raw_dir: /opt/airflow/data/raw
+  sql_dir: /opt/airflow/sql
+
+quality:
+  max_null_pct: 0.01
+  min_row_count: 1
+  max_row_count: 10000000
+  duplicate_pct_threshold: 0.0
+
+sources:
+  customers:
+    filename: customers.csv
+    required_columns:
+      - customer_id
+      - first_name
+      - last_name
+      - email
+      - signup_date
+    parse_dates:
+      - signup_date
+
+  products:
+    filename: products.csv
+    required_columns:
+      - product_id
+      - product_name
+      - category
+      - unit_price
+      - cost
+
+  orders:
+    filename: orders.csv
+    required_columns:
+      - order_id
+      - customer_id
+      - order_date
+      - gross_amount
+    parse_dates:
+      - order_date
+
+  order_items:
+    filename: order_items.csv
+    required_columns:
+      - order_item_id
+      - order_id
+      - product_id
+      - quantity
+      - unit_price
